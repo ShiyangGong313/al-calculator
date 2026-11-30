@@ -1,5 +1,5 @@
 import pytest
-from calculator import add, subtract, multiply, divide
+from calculator import add, subtract, multiply, divide, solve_suvat
 
 
 def test_add():
@@ -21,3 +21,14 @@ def test_divide():
 def test_divide_by_zero():
     with pytest.raises(ZeroDivisionError):
         divide(5, 0)
+
+def test_suvat_known_u_a_t():
+    result, _ = solve_suvat(0, None, 2, None, 5)
+    assert result["v"] == 10
+    assert result["s"] == 25
+
+
+def test_suvat_known_u_v_s():
+    result, _ = solve_suvat(10, 20, None, 150, None)
+    assert result["t"] == 10
+    assert result["a"] == 1
